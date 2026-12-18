@@ -90,7 +90,7 @@ class RVTSlope:
         return kwargs
 
     def updatePixels(self, tlc, shape, props, **pixelBlocks):
-        dem = np.array(pixelBlocks['raster_pixels'], dtype='f4', copy=False)[0]  # Input pixel array.
+        dem = np.asarray(pixelBlocks['raster_pixels'], dtype='f4')[0]  # Input pixel array.
         dem = change_0_pad_to_edge_pad(dem, self.padding)
         pixel_size = props['cellSize']
         if (pixel_size[0] <= 0) | (pixel_size[1] <= 0):
